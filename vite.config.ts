@@ -9,9 +9,14 @@ import tailwindcss from '@tailwindcss/vite'
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   plugins: [
+    tanstackStart({
+      prerender: {
+        enabled: true,
+        routes: ['/'],
+      },
+    }),
     devtools({ consolePiping: false }),
     tailwindcss(),
-    tanstackStart(),
     viteReact(),
   ],
 })
